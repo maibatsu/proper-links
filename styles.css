@@ -1,0 +1,26 @@
+:root {
+	--linkColor: #0000EE;
+	--linkVisitedColor: rgb(130, 19, 136);
+}
+
+a[data-proper-link] {
+	color: var(--linkColor) !important;
+	text-decoration: underline !important;
+	text-decoration-thickness: 1px !important;
+	text-underline-offset: .175em !important;
+	text-decoration-color: color-mix(in srgb, currentColor, transparent 80%) !important;
+	text-decoration-skip: none !important;
+	text-decoration-skip-ink: none !important;
+}
+
+a[data-proper-link] * {
+	color: inherit !important;
+}
+
+a[data-proper-link]:visited {
+	color: var(--linkVisitedColor) !important;
+}
+
+a[data-proper-link]:visited * {
+	color: inherit !important;
+}

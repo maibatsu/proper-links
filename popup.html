@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<style>
+		:root {
+			font-size: 16px;
+			--spacing-base: 1rem;
+			--spacing-small: 0.5rem;
+			--control-size: 1.5rem;
+			--primary-color: #0056b3;
+			--text-color: #212121;
+			--bg-color: #ffffff;
+			--border-color: #e0e0e0;
+			--bg-highlight: #eef6ff;
+		}
+
+		body {
+			font-family: system-ui, -apple-system, sans-serif;
+			width: 16rem;
+			padding: var(--spacing-base);
+			margin: 0;
+			background-color: var(--bg-color);
+			color: var(--text-color);
+		}
+
+		.popup-header {
+			padding-bottom: 0.5rem;
+			border-bottom: 1px solid var(--border-color);
+			margin-bottom: 1rem;
+		}
+
+		.popup-header h1 {
+			font-family: Georgia, 'Times New Roman', Times, serif;
+			font-size: 1.125rem;
+			;
+			margin: 0;
+			color: var(--text-color);
+			font-weight: 700;
+		}
+
+		main {
+			display: flex;
+			flex-direction: column;
+			gap: var(--spacing-base);
+		}
+
+		.toggle-container {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			cursor: pointer;
+			min-height: 2.75rem;
+			width: 100%;
+		}
+
+		.toggle-container:has(input:disabled) {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+
+		.toggle-container:has(input:disabled) * {
+			cursor: not-allowed;
+		}
+
+		.toggle-container:has(input:disabled) input[type="checkbox"] {
+			pointer-events: none;
+		}
+
+		.domain-section {
+			display: flex;
+			flex-direction: column;
+			gap: var(--spacing-small);
+			padding-top: var(--spacing-small);
+			border-top: 1px solid var(--border-color);
+		}
+
+		input[type="checkbox"] {
+			width: var(--control-size);
+			height: var(--control-size);
+			cursor: pointer;
+			accent-color: var(--primary-color);
+		}
+
+		input[type="checkbox"]:focus-visible {
+			outline: 2px solid var(--primary-color);
+			outline-offset: 4px;
+		}
+
+		.domain-name {
+			align-self: flex-start;
+			font-size: 0.8125rem;
+			font-weight: 600;
+			color: var(--primary-color);
+			padding: 0.25rem 0.5rem;
+			background: var(--bg-highlight);
+			border-radius: 4px;
+			word-break: break-all;
+		}
+	</style>
+</head>
+
+<body>
+	<header class="popup-header">
+		<h1>Proper Links</h1>
+	</header>
+
+	<main>
+		<label class="toggle-container">
+			<span>Enable</span>
+			<input type="checkbox" id="globalToggle">
+		</label>
+
+		<section class="domain-section">
+			<label class="toggle-container">
+				<span>Active on this domain:</span>
+				<input type="checkbox" id="domainToggle" aria-describedby="domainLabel">
+			</label>
+			<span class="domain-name" id="domainLabel" title="Current domain">example.com</span>
+		</section>
+	</main>
+
+	<script src="popup.js"></script>
+</body>
+
+</html>
