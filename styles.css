@@ -4,7 +4,6 @@
 }
 
 a[data-proper-link] {
-	color: var(--linkColor) !important;
 	text-decoration: underline !important;
 	text-decoration-thickness: 1px !important;
 	text-underline-offset: .175em !important;
@@ -13,14 +12,18 @@ a[data-proper-link] {
 	text-decoration-skip-ink: none !important;
 }
 
-a[data-proper-link] * {
+.proper-links-styled a[data-proper-link] {
+	color: var(--linkColor) !important;
+}
+
+.proper-links-styled a[data-proper-link] * {
 	color: inherit !important;
 }
 
-a[data-proper-link]:visited {
+.proper-links-styled a[data-proper-link]:visited {
 	color: var(--linkVisitedColor) !important;
 }
 
-a[data-proper-link]:visited * {
+.proper-links-styled a[data-proper-link]:visited * {
 	color: inherit !important;
 }

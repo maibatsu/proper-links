@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', async () => {
 	const globalToggle = document.getElementById('globalToggle');
 	const domainToggle = document.getElementById('domainToggle');
+	const stylingToggle = document.getElementById('stylingToggle');
 	const domainLabel = document.getElementById('domainLabel');
 
 	let [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -29,10 +30,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 	let disabledDomains = [];
 
-	chrome.storage.local.get(['globalEnabled', 'disabledDomains'], (data) => {
+	chrome.storage.local.get(['globalEnabled', 'disabledDomains', 'linkStylingEnabled'], (data) => {
 		globalToggle.checked = data.globalEnabled !== false;
 		disabledDomains = data.disabledDomains || [];
 		domainToggle.checked = !disabledDomains.includes(domain);
+		stylingToggle.checked = data.linkStylingEnabled === true;
 		updateDomainToggleState();
 	});
 
@@ -48,5 +50,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 			if (!disabledDomains.includes(domain)) disabledDomains.push(domain);
 		}
 		chrome.storage.local.set({ disabledDomains });
+	});
+
+	stylingToggle.addEventListener('change', () => {
+		chrome.storage.local.set({ linkStylingEnabled: stylingToggle.checked });
 	});
 });

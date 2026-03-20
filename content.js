@@ -15,8 +15,37 @@
 		}
 	}
 
+	function shouldModifyLink(link) {
+		let url;
+		try {
+			url = new URL(link.href);
+		} catch {
+			return false;
+		}
+
+		if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+			return false;
+		}
+
+		// Skip pure same-page hash anchors (e.g. <a href="#section">)
+		if (
+			url.origin === location.origin &&
+			url.pathname === location.pathname &&
+			url.search === location.search &&
+			url.hash !== ''
+		) {
+			return false;
+		}
+
+		return true;
+	}
+
 	function modifySingleLink(link) {
 		if (link.hasAttribute('data-proper-link')) {
+			return;
+		}
+
+		if (!shouldModifyLink(link)) {
 			return;
 		}
 
@@ -96,12 +125,16 @@
 
 	function checkAndApply(data) {
 		const globalEnabled = data.globalEnabled !== false;
+		const linkStylingEnabled = data.linkStylingEnabled === true;
 		const disabledDomains = data.disabledDomains || [];
 		const currentHost = window.location.hostname;
 
 		const shouldBeActive = globalEnabled && !disabledDomains.includes(currentHost);
 
+		document.documentElement.classList.toggle('proper-links-styled', shouldBeActive && linkStylingEnabled);
+
 		if (shouldBeActive && !isExtensionActive) {
+			if (!document.body) return;
 			isExtensionActive = true;
 
 			modifyLinksInContainer(document.body);
@@ -124,11 +157,11 @@
 		}
 	}
 
-	chrome.storage.local.get(['globalEnabled', 'disabledDomains'], checkAndApply);
+	chrome.storage.local.get(['globalEnabled', 'disabledDomains', 'linkStylingEnabled'], checkAndApply);
 
 	chrome.storage.onChanged.addListener((changes, area) => {
 		if (area === 'local') {
-			chrome.storage.local.get(['globalEnabled', 'disabledDomains'], checkAndApply);
+			chrome.storage.local.get(['globalEnabled', 'disabledDomains', 'linkStylingEnabled'], checkAndApply);
 		}
 	});
 }

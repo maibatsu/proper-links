@@ -9,12 +9,10 @@
 			font-size: 16px;
 			--spacing-base: 1rem;
 			--spacing-small: 0.5rem;
-			--control-size: 1.5rem;
+			--control-size: 1.125rem;
 			--primary-color: #0056b3;
 			--text-color: #212121;
 			--bg-color: #ffffff;
-			--border-color: #e0e0e0;
-			--bg-highlight: #eef6ff;
 		}
 
 		body {
@@ -27,15 +25,12 @@
 		}
 
 		.popup-header {
-			padding-bottom: 0.5rem;
-			border-bottom: 1px solid var(--border-color);
 			margin-bottom: 1rem;
 		}
 
 		.popup-header h1 {
 			font-family: Georgia, 'Times New Roman', Times, serif;
 			font-size: 1.125rem;
-			;
 			margin: 0;
 			color: var(--text-color);
 			font-weight: 700;
@@ -44,16 +39,14 @@
 		main {
 			display: flex;
 			flex-direction: column;
-			gap: var(--spacing-base);
+			gap: var(--spacing-small);
 		}
 
 		.toggle-container {
 			display: flex;
-			justify-content: space-between;
 			align-items: center;
+			gap: var(--spacing-small);
 			cursor: pointer;
-			min-height: 2.75rem;
-			width: 100%;
 		}
 
 		.toggle-container:has(input:disabled) {
@@ -69,17 +62,10 @@
 			pointer-events: none;
 		}
 
-		.domain-section {
-			display: flex;
-			flex-direction: column;
-			gap: var(--spacing-small);
-			padding-top: var(--spacing-small);
-			border-top: 1px solid var(--border-color);
-		}
-
 		input[type="checkbox"] {
 			width: var(--control-size);
 			height: var(--control-size);
+			flex-shrink: 0;
 			cursor: pointer;
 			accent-color: var(--primary-color);
 		}
@@ -89,14 +75,24 @@
 			outline-offset: 4px;
 		}
 
-		.domain-name {
-			align-self: flex-start;
-			font-size: 0.8125rem;
-			font-weight: 600;
-			color: var(--primary-color);
-			padding: 0.25rem 0.5rem;
-			background: var(--bg-highlight);
-			border-radius: 4px;
+		.toggle-container--top {
+			align-items: flex-start;
+		}
+
+		.toggle-container--top input[type="checkbox"] {
+			margin-top: 0.125rem;
+		}
+
+		.domain-text {
+			display: flex;
+			flex-direction: column;
+			gap: 0.125rem;
+		}
+
+		#domainLabel {
+			font-family: monospace;
+			font-size: 0.875rem;
+			color: #666;
 			word-break: break-all;
 		}
 	</style>
@@ -104,22 +100,27 @@
 
 <body>
 	<header class="popup-header">
-		<h1>Proper Links</h1>
+		<h1>Proper Links, v1.1.0</h1>
 	</header>
 
 	<main>
 		<label class="toggle-container">
-			<span>Enable</span>
 			<input type="checkbox" id="globalToggle">
+			<span>Enable</span>
 		</label>
 
-		<section class="domain-section">
-			<label class="toggle-container">
+		<label class="toggle-container">
+			<input type="checkbox" id="stylingToggle">
+			<span>Color links</span>
+		</label>
+
+		<label class="toggle-container toggle-container--top">
+			<input type="checkbox" id="domainToggle" aria-describedby="domainLabel">
+			<span class="domain-text">
 				<span>Active on this domain:</span>
-				<input type="checkbox" id="domainToggle" aria-describedby="domainLabel">
-			</label>
-			<span class="domain-name" id="domainLabel" title="Current domain">example.com</span>
-		</section>
+				<span id="domainLabel">example.com</span>
+			</span>
+		</label>
 	</main>
 
 	<script src="popup.js"></script>
